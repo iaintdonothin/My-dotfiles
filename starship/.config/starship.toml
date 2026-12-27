@@ -1,0 +1,46 @@
+format = """
+[╭─](bold bright-yellow)$username$hostname$directory$git_branch$git_status
+[╰─](bold bright-yellow)$character
+"""
+
+add_newline = false
+
+[username]
+show_always = true
+style_user = "bold bright-white"
+style_root = "bold bright-red"
+format = "[$user]($style)"
+
+[hostname]
+ssh_only = false
+format = "[@$hostname](bold bright-yellow) "
+style = "bold bright-yellow"
+
+[directory]
+style = "bold bright-white"
+format = "[$path]($style) "
+truncation_length = 3
+truncate_to_repo = true
+read_only = " "
+
+[git_branch]
+symbol = " "
+style = "bold bright-yellow"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "bold bright-cyan"
+format = "[$all_status$ahead_behind]($style) "
+
+[character]
+success_symbol = "[❯](bold bright-yellow)"
+error_symbol = "[❯](bold bright-red)"
+vimcmd_symbol = "[❮](bold bright-white)"
+
+[cmd_duration]
+min_time = 1000
+format = "[󰔟 $duration](bold bright-cyan) "
+
+[status]
+disabled = false
+format = "[✘ $status](bold bright-red) "
